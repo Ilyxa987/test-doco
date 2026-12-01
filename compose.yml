@@ -1,0 +1,21 @@
+services:
+  qthelper:
+    build: .
+    image: qthelper-test:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:8090:8090"
+    env_file:
+      - .env
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    stop_grace_period: 2m
+
+volumes:
+  data:
